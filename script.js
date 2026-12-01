@@ -60,6 +60,36 @@
 
         grid.setAttribute('aria-labelledby', `tab-${kind}`);
         grid.replaceChildren();
+        // Check whether the gallery has expired
+const expiryTime = data.expiresAt
+    ? Date.parse(data.expiresAt)
+    : null;
+
+const isExpired = expiryTime !== null &&
+    Number.isFinite(expiryTime) &&
+    Date.now() >= expiryTime;
+
+if (isExpired) {
+    photos = [];
+
+    tabs.forEach(tab => tab.hidden = true);
+
+    status.textContent = 'Gallery expired';
+
+    const expired = document.createElement('div');
+    expired.className = 'empty';
+    expired.innerHTML = `
+        <div class="empty-symbol" aria-hidden="true">✳</div>
+        <h2>Gallery expired</h2>
+        <p>This gallery is no longer available. Thank you for celebrating with FlipBooth!</p>
+    `;
+
+    grid.append(expired);
+    return;
+}
+
+// Show tabs while the gallery is active
+tabs.forEach(tab => tab.hidden = false);
 
         status.textContent = photos.length
             ? `${photos.length} ${photos.length === 1 ? 'photo' : 'photos'}`
@@ -267,6 +297,13 @@
         }
 
         render();
+
+        // Automatically refresh the gallery when its expiry time arrives
+        const expiryTime = Date.parse(data.expiresAt);
+
+        if (Number.isFinite(expiryTime) && expiryTime > Date.now()) {
+            setTimeout(() => render(), expiryTime - Date.now());
+        }
     }
 
     load();
