@@ -2,10 +2,10 @@
 (() => {
     'use strict';
 
-    const MANIFEST = 'https://ik.imagekit.io/vd0mhfjkhi/Stella-Wedding/gallery.json';
+    const MANIFEST = 'https://ik.imagekit.io/hsla9i3ky/HUMM-Group/gallery.json';
 
     const fallback = {
-        eventName: "Stella's Wedding",
+        eventName: "HUMM Group Christmas Party",
         eventDate: '',
         originals: [],
         prints: []
