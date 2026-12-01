@@ -105,9 +105,13 @@
             grid.append(button);
         });
     }
-
-    function show(i) {
+    let currentShareFile = null;
+    async function show(i) {
         index = (i + photos.length) % photos.length;
+        const currentIndex = index;
+        const src = photos[index];
+
+        currentShareFile = null;
 
         image.classList.remove('ready');
         image.alt = `${data.eventName || 'Event'} ${kind === 'prints' ? 'print' : 'photo'} ${index + 1}`;
@@ -115,9 +119,33 @@
         image.onload = () => image.classList.add('ready');
         image.onerror = () => image.classList.remove('ready');
 
-        image.src = photos[index];
+        image.src = src;
         caption.textContent = `${index + 1} of ${photos.length}`;
+
+        // Preload the photo for sharing
+        try {
+            const response = await fetch(src);
+
+            if (!response.ok) throw new Error('Photo loading failed');
+
+            const blob = await response.blob();
+
+            if (currentIndex === index) {
+                const fileName =
+                    decodeURIComponent(src.split('/').pop().split('?')[0]);
+
+                currentShareFile = new File(
+                    [blob],
+                    fileName,
+                    { type: blob.type || 'image/jpeg' }
+                );
+            }
+
+        } catch (error) {
+            console.error('Could not prepare photo for sharing:', error);
+        }
     }
+
 
     function open(i) {
         if (!photos.length) return;
@@ -176,59 +204,46 @@
     });
 
     
-// Photo download
-document.getElementById('download').addEventListener('click', async () => {
-    const src = photos[index];
-    if (!src) return;
 
-    const fileName =
-        decodeURIComponent(src.split('/').pop().split('?')[0]) ||
-        `FlipBooth-photo-${index + 1}`;
+    // Photo download and sharing
+    document.getElementById('download').addEventListener('click', () => {
 
-    try {
-        const response = await fetch(src, { mode: 'cors' });
-
-        if (!response.ok) throw new Error('Download failed');
-
-        const blob = await response.blob();
-
-        const file = new File(
-            [blob],
-            fileName,
-            { type: blob.type || 'image/jpeg' }
-        );
+        if (!currentShareFile) {
+            alert('Please wait for the photo to finish loading, then try again.');
+            return;
+        }
 
         // Open the phone's native sharing menu
         if (
+            navigator.share &&
             navigator.canShare &&
-            navigator.canShare({ files: [file] })
+            navigator.canShare({ files: [currentShareFile] })
         ) {
-            await navigator.share({
-                files: [file],
+            navigator.share({
+                files: [currentShareFile],
                 title: 'FlipBooth Photo'
+            }).catch(error => {
+                if (error.name !== 'AbortError') {
+                    console.error('Sharing failed:', error);
+                }
             });
 
         } else {
             // Fallback for browsers without file sharing
             const link = document.createElement('a');
-            const objectURL = URL.createObjectURL(blob);
+            const objectURL = URL.createObjectURL(currentShareFile);
 
             link.href = objectURL;
-            link.download = fileName;
+            link.download = currentShareFile.name;
+
             document.body.appendChild(link);
             link.click();
             link.remove();
 
             setTimeout(() => URL.revokeObjectURL(objectURL), 3000);
         }
+    });
 
-    } catch (error) {
-        if (error.name === 'AbortError') return;
-
-        console.error('Photo sharing failed:', error);
-        alert('Unable to save this photo. Please try again.');
-    }
-});
 
 
     // Load gallery manifest
