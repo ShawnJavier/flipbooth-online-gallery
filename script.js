@@ -175,33 +175,61 @@
         if (event.key === 'ArrowRight') show(index + 1);
     });
 
-    // Photo download
-    document.getElementById('download').addEventListener('click', async () => {
-        const src = photos[index];
-        if (!src) return;
+    
+// Photo download
+document.getElementById('download').addEventListener('click', async () => {
+    const src = photos[index];
+    if (!src) return;
 
-        const link = document.createElement('a');
-        link.rel = 'noopener';
+    const fileName =
+        decodeURIComponent(src.split('/').pop().split('?')[0]) ||
+        `FlipBooth-photo-${index + 1}`;
 
-        link.download =
-            decodeURIComponent(src.split('/').pop().split('?')[0]) ||
-            `FlipBooth-photo-${index + 1}`;
+    try {
+        const response = await fetch(src, { mode: 'cors' });
 
-        try {
-            const response = await fetch(src, { mode: 'cors' });
+        if (!response.ok) throw new Error('Download failed');
 
-            if (!response.ok) throw Error();
+        const blob = await response.blob();
 
-            link.href = URL.createObjectURL(await response.blob());
+        const file = new File(
+            [blob],
+            fileName,
+            { type: blob.type || 'image/jpeg' }
+        );
+
+        // Open the phone's native sharing menu
+        if (
+            navigator.canShare &&
+            navigator.canShare({ files: [file] })
+        ) {
+            await navigator.share({
+                files: [file],
+                title: 'FlipBooth Photo'
+            });
+
+        } else {
+            // Fallback for browsers without file sharing
+            const link = document.createElement('a');
+            const objectURL = URL.createObjectURL(blob);
+
+            link.href = objectURL;
+            link.download = fileName;
+            document.body.appendChild(link);
             link.click();
+            link.remove();
 
-            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-        } catch {
-            link.href = src;
-            link.target = '_blank';
-            link.click();
+            setTimeout(() => URL.revokeObjectURL(objectURL), 3000);
         }
-    });
+
+    } catch (error) {
+        if (error.name === 'AbortError') return;
+
+        console.error('Photo sharing failed:', error);
+        alert('Unable to save this photo. Please try again.');
+    }
+});
+
 
     // Load gallery manifest
     async function load() {
