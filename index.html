@@ -1,149 +1,242 @@
-
 <!doctype html>
 <html lang="en-AU">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f8f5f0">
-    <meta name="description" content="A collection of beautiful FlipBooth event memories.">
-    <title>FlipBooth | Event Gallery</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#F8F5F0">
+	<meta name="description" content="Thank you for celebrating with FlipBooth Adelaide. Your photos are on their way—visit our gallery, leave a review, and stay connected.">
+	<title>Thank You | FlipBooth Adelaide</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			color-scheme: light;
+			--brown: #4F2B1D;
+			--cream: #F8F5F0;
+			--beige: #EDE5DC;
+			--soft-brown: #8B7468;
+			--white: #FFFFFF;
+			--serif: "Cormorant Garamond", Georgia, serif;
+			--sans: "DM Sans", Arial, sans-serif;
+		}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			margin: 0;
+			min-width: 320px;
+			background: var(--cream);
+			color: var(--brown);
+			font-family: var(--sans);
+			-webkit-font-smoothing: antialiased;
+		}
+		a { color: inherit; }
+		.page-shell { width: min(100% - 36px, 840px); margin: 0 auto; }
+		.topbar { display: flex; justify-content: center; padding: 28px 0 18px; }
+		.brand-logo { display: block; width: min(126px, 34vw); height: auto; }
+		main { padding: 26px 0 48px; }
+		.welcome { text-align: center; padding: 8px 0 30px; animation: appear .7s ease both; }
+		.eyebrow {
+			margin: 0 0 12px;
+			color: var(--soft-brown);
+			font-size: .69rem;
+			font-weight: 700;
+			letter-spacing: .19em;
+			text-transform: uppercase;
+		}
+		h1, h2, p { margin-top: 0; }
+		h1 {
+			max-width: 700px;
+			margin: 0 auto 13px;
+			font-family: var(--serif);
+			font-size: clamp(2.7rem, 9vw, 4.65rem);
+			font-weight: 600;
+			line-height: .99;
+			letter-spacing: -.035em;
+		}
+		.welcome-copy {
+			max-width: 460px;
+			margin: 0 auto;
+			color: #66544B;
+			font-size: clamp(.95rem, 3.8vw, 1.08rem);
+			line-height: 1.75;
+		}
+		.ornament { display: flex; align-items: center; gap: 12px; width: 76px; margin: 24px auto 0; color: #B5A397; }
+		.ornament::before, .ornament::after { content: ""; height: 1px; flex: 1; background: currentColor; }
+		.ornament span { width: 5px; height: 5px; border: 1px solid currentColor; transform: rotate(45deg); }
+		.notice {
+			display: flex;
+			gap: 18px;
+			align-items: flex-start;
+			margin: 0 auto 20px;
+			padding: 22px 23px;
+			border: 1px solid #E1D6CB;
+			border-radius: 17px;
+			background: rgba(237, 229, 220, .66);
+			animation: appear .7s .08s ease both;
+		}
+		.icon-tile {
+			display: grid;
+			flex: 0 0 48px;
+			width: 48px;
+			height: 48px;
+			place-items: center;
+			border-radius: 14px;
+			background: var(--white);
+			color: var(--brown);
+		}
+		.icon-tile svg { width: 23px; height: 23px; }
+		.notice h2, .review-card h2 {
+			margin: 1px 0 6px;
+			font-family: var(--serif);
+			font-size: clamp(1.65rem, 5vw, 2.1rem);
+			font-weight: 600;
+			line-height: 1.1;
+		}
+		.notice p, .review-card p {
+			margin: 0;
+			color: #66544B;
+			font-size: .92rem;
+			line-height: 1.7;
+		}
+		.review-card {
+			padding: 27px 24px 25px;
+			border: 1px solid rgba(79, 43, 29, .08);
+			border-radius: 18px;
+			background: var(--white);
+			text-align: center;
+			box-shadow: 0 12px 32px rgba(79, 43, 29, .045);
+			animation: appear .7s .16s ease both;
+		}
+		.review-star { display: inline-flex; margin-bottom: 8px; color: #A77D42; }
+		.review-star svg { width: 23px; height: 23px; }
+		.review-card h2 { margin-bottom: 9px; }
+		.review-card p { max-width: 570px; margin: 0 auto; }
+		.actions { display: grid; gap: 11px; width: min(100%, 390px); margin: 22px auto 0; }
+		.button {
+			display: inline-flex;
+			min-height: 54px;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+			padding: 13px 20px;
+			border: 1px solid var(--brown);
+			border-radius: 999px;
+			font-family: var(--sans);
+			font-size: .91rem;
+			font-weight: 600;
+			line-height: 1.3;
+			text-align: center;
+			text-decoration: none;
+			transition: background-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+			-webkit-tap-highlight-color: transparent;
+		}
+		.button svg { width: 18px; height: 18px; flex: 0 0 auto; }
+		.button-primary { background: var(--brown); color: var(--white); }
+		.button-secondary { background: var(--cream); color: var(--brown); }
+		.button:hover { transform: translateY(-2px); box-shadow: 0 7px 16px rgba(79, 43, 29, .13); }
+		.button-primary:hover { background: #65402F; }
+		.button-secondary:hover { background: var(--beige); }
+		.button:active { transform: translateY(0) scale(.985); box-shadow: none; }
+		.button:focus-visible, .social-link:focus-visible, .footer a:focus-visible { outline: 3px solid #A77D42; outline-offset: 4px; }
+		.gallery-note { margin: 13px 0 0; color: var(--soft-brown); font-size: .78rem; }
+		.social { padding: 34px 0 5px; text-align: center; }
+		.social h2 { margin: 0 0 13px; font-family: var(--serif); font-size: 1.65rem; font-weight: 600; }
+		.social-links { display: flex; justify-content: center; gap: 11px; }
+		.social-link {
+			display: grid;
+			width: 42px;
+			height: 42px;
+			place-items: center;
+			border: 1px solid #D9CFC5;
+			border-radius: 50%;
+			color: var(--brown);
+			transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+		}
+		.social-link:hover { transform: translateY(-2px); border-color: var(--brown); background: var(--beige); }
+		.social-link svg { width: 19px; height: 19px; }
+		.footer { padding: 18px 0 27px; text-align: center; color: var(--soft-brown); font-size: .76rem; line-height: 1.8; }
+		.footer p { margin: 0; }
+		.footer .tagline { color: var(--brown); font-family: var(--serif); font-size: 1.2rem; font-weight: 600; }
+		.footer a { text-decoration-color: #B5A397; text-underline-offset: 3px; }
+		@keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+		@media (min-width: 600px) {
+			.page-shell { width: min(100% - 64px, 840px); }
+			.topbar { padding-top: 38px; }
+			main { padding-top: 35px; }
+			.welcome { padding-bottom: 37px; }
+			.notice { padding: 25px 29px; gap: 20px; }
+			.review-card { padding: 34px 38px 31px; }
+			.actions { grid-template-columns: 1fr 1fr; width: min(100%, 600px); }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+		}
+	</style>
 </head>
-
 <body>
-    <header class="header">
-        <div class="wrap header-inner">
-            <!-- <a class="brand" href="#top" aria-label="FlipBooth home">
-                <span class="brand-mark" aria-hidden="true">F</span>
-                <span class="brand-name">FLIPBOOTH</span>
-            </a> -->
-            <a href="#" class="brand-logo">
-                <img src="img/Flip_icon-brown.png"  alt="FlipBooth">
-            </a>
-            <span class="header-note">PHOTOBOOTH HIRE IN ADELAIDE</span>
-        </div>
-    </header>
+	<div class="page-shell">
+		<header class="topbar">
+			<a href="https://flipbooth.com.au" aria-label="FlipBooth Adelaide home">
+				<img class="brand-logo" src="img/Flip_icon-brown.png" alt="FlipBooth logo" width="252" height="252">
+			</a>
+		</header>
 
-    <main id="top">
-        <section class="hero" aria-labelledby="event-title">
-            <p class="eyebrow">A collection of moments</p>
-            <h1 id="event-title">Your Event</h1>
-            <p class="date" id="event-date"></p>
-            <p class="welcome">Thank you for celebrating with us. Your memories are ready to view.</p>
-            <div class="rule" aria-hidden="true"></div>
-        </section>
+		<main>
+			<section class="welcome" aria-labelledby="welcome-title">
+				<p class="eyebrow">FlipBooth Adelaide</p>
+				<h1 id="welcome-title">Thank You for Choosing FlipBooth!</h1>
+				<p class="welcome-copy">We hope you had a wonderful time making memories with us!</p>
+				<div class="ornament" aria-hidden="true"><span></span></div>
+			</section>
 
-        <section class="gallery wrap" aria-label="Event photos">
-            <div class="toolbar">
-                <div class="tabs" role="tablist" aria-label="Photo type">
-                    <button class="tab" id="tab-originals" role="tab" aria-selected="true" aria-controls="photo-grid" data-kind="originals">
-                        Single Photos <span class="count" id="originals-count"></span>
-                    </button>
-                    <button class="tab" id="tab-prints" role="tab" aria-selected="false" aria-controls="photo-grid" data-kind="prints">
-                        Prints <span class="count" id="prints-count"></span>
-                    </button>
-                </div>
-                <span class="status" id="gallery-status" aria-live="polite"></span>
-            </div>
+			<section class="notice" aria-labelledby="photos-title">
+				<div class="icon-tile" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+				</div>
+				<div>
+					<h2 id="photos-title">Your Photos Are on Their Way!</h2>
+					<p>Your photos are currently being uploaded and will be available shortly in our online gallery. Please feel free to check back soon!</p>
+				</div>
+			</section>
 
-            <div class="grid" id="photo-grid" role="tabpanel" aria-labelledby="tab-originals"></div>
-        </section>
+			<section class="review-card" aria-labelledby="review-title">
+				<span class="review-star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.75 5.57 6.15.9-4.45 4.34 1.05 6.12L12 16.84l-5.5 2.89 1.05-6.12L3.1 9.27l6.15-.9L12 2.8Z"/></svg></span>
+				<h2 id="review-title">While You Wait...</h2>
+				<p>We'd love to hear about your experience! If you enjoyed your time with FlipBooth, we'd truly appreciate it if you could leave us a Google review. Your feedback means a lot to us.</p>
+				<div class="actions">
+					<a class="button button-primary" href="https://g.page/r/CU0YFmogJazdEBM/review" target="_blank" rel="noopener noreferrer">
+						<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.75 5.57 6.15.9-4.45 4.34 1.05 6.12L12 16.84l-5.5 2.89 1.05-6.12L3.1 9.27l6.15-.9L12 2.8Z"/></svg>
+						Leave Us a Google Review
+					</a>
+					<a class="button button-secondary" href="gallery.html">
+						<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+						Visit Our Online Gallery
+					</a>
+				</div>
+				<p class="gallery-note">Your gallery is ready whenever you are. No review required.</p>
+			</section>
 
-        
-        <!-- SOCIAL MEDIA PROMO -->
-        <section class="social-promo">
-            <div class="social-promo-inner">
+			<section class="social" aria-labelledby="social-title">
+				<h2 id="social-title">Stay Connected With Us</h2>
+				<div class="social-links">
+					<a class="social-link" href="https://www.instagram.com/flipbooth_adl/" target="_blank" rel="noopener noreferrer" aria-label="Follow FlipBooth on Instagram">
+						<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+					</a>
+					<a class="social-link" href="https://www.facebook.com/FlipBoothAdl" target="_blank" rel="noopener noreferrer" aria-label="Follow FlipBooth on Facebook">
+						<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.55 21v-8.2h2.76l.41-3.2h-3.17V7.56c0-.93.26-1.56 1.59-1.56h1.7V3.14c-.3-.04-1.34-.14-2.55-.14-2.53 0-4.26 1.54-4.26 4.37V9.6H7.17v3.2h2.86V21h3.52Z"/></svg>
+					</a>
+				</div>
+			</section>
+		</main>
 
-                <span class="social-heart">♡</span>
-
-                <h2>Share the Love</h2>
-
-                <p>
-                    Sharing your FlipBooth moments? We'd love to see them!
-                    Tag us when you post your photos and follow us for more beautiful memories.
-                </p>
-
-                <div class="social-links">
-
-                    <!-- INSTAGRAM -->
-                    <a href="https://www.instagram.com/flipbooth_adl/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="social-link"
-                    aria-label="Follow FlipBooth on Instagram">
-
-                        <svg class="social-icon instagram-icon"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <rect x="3" y="3" width="18" height="18" rx="5"
-                                stroke="currentColor" stroke-width="1.8"/>
-                            <circle cx="12" cy="12" r="4"
-                                    stroke="currentColor" stroke-width="1.8"/>
-                            <circle cx="17.5" cy="6.5" r="1.2"
-                                    fill="currentColor"/>
-                        </svg>
-
-                        <span>Instagram</span>
-                        <small>@flipbooth_adl</small>
-                    </a>
-
-                    <!-- FACEBOOK -->
-                    <a href="https://www.facebook.com/FlipBoothAdl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="social-link"
-                    aria-label="Follow FlipBooth on Facebook">
-
-                        <svg class="social-icon facebook-icon"
-                            viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path fill="currentColor"
-                                d="M13.5 21v-8h2.7l.4-3h-3.1V8.1
-                                c0-.9.3-1.5 1.6-1.5h1.7V4
-                                c-.3 0-1.3-.1-2.4-.1
-                                -2.4 0-4 1.5-4 4.2V10H7.7v3h2.7v8
-                                H13.5z"/>
-                        </svg>
-
-                        <span>Facebook</span>
-                        <small>FlipBooth Adelaide</small>
-                    </a>
-
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="footer">
-        <div class="footer-brand">FLIPBOOTH</div>
-        <p class="slogan">Flip the moment.</p>
-    </footer>
-
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
-        <button class="icon close" id="close" aria-label="Close photo viewer">×</button>
-        <button class="icon prev" id="prev" aria-label="Previous photo">‹</button>
-
-        <figure>
-            <img class="viewer-image" id="viewer-image" alt="">
-            <figcaption class="caption" id="caption"></figcaption>
-        </figure>
-
-        <button class="icon next" id="next" aria-label="Next photo">›</button>
-
-        <div class="actions">
-            <button class="download" id="download">
-                <span aria-hidden="true">↓</span> Download photo
-            </button>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
+		<footer class="footer">
+			<p class="tagline">Memories Made Beautiful</p>
+			<p>Photobooth Hire in Adelaide</p>
+			<p><a href="https://flipbooth.com.au">flipbooth.com.au</a></p>
+			<p>© FlipBooth Adelaide. All Rights Reserved.</p>
+		</footer>
+	</div>
 </body>
 </html>
