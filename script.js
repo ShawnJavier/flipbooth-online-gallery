@@ -1,8 +1,12 @@
-
 (() => {
     'use strict';
 
-    const MANIFEST = 'https://ik.imagekit.io/hsla9i3ky/HUMM-Group/gallery.json';
+    // Run gallery code only on the actual gallery page
+    if (!document.getElementById('photo-grid')) {
+        return;
+    }
+
+    const MANIFEST = `https://flipbooth-gallery-access.hello-flipbooth.workers.dev/gallery?token=${encodeURIComponent(new URLSearchParams(window.location.search).get('token') || '')}&v=${Date.now()}`;
 
     const fallback = {
         eventName: "HUMM Group Christmas Party",
@@ -210,13 +214,20 @@ tabs.forEach(tab => tab.hidden = false);
     });
 
     // Lightbox controls
-    document.getElementById('close').addEventListener('click', close);
+    // Lightbox controls
+const closeButton = document.getElementById('close');
+const prevButton = document.getElementById('prev');
+const nextButton = document.getElementById('next');
 
-    document.getElementById('prev').addEventListener('click', () => {
+if (closeButton && prevButton && nextButton && box) {
+
+    closeButton.addEventListener('click', close);
+
+    prevButton.addEventListener('click', () => {
         show(index - 1);
     });
 
-    document.getElementById('next').addEventListener('click', () => {
+    nextButton.addEventListener('click', () => {
         show(index + 1);
     });
 
@@ -232,16 +243,25 @@ tabs.forEach(tab => tab.hidden = false);
         if (event.key === 'ArrowLeft') show(index - 1);
         if (event.key === 'ArrowRight') show(index + 1);
     });
+}
+
+    // Keyboard controls
+    document.addEventListener('keydown', event => {
+        if (!box.classList.contains('open')) return;
+
+        if (event.key === 'Escape') close();
+        if (event.key === 'ArrowLeft') show(index - 1);
+        if (event.key === 'ArrowRight') show(index + 1);
+    });
 
     
 
-    // Photo download and sharing
-    document.getElementById('download').addEventListener('click', () => {
 
-        if (!currentShareFile) {
-            alert('Please wait for the photo to finish loading, then try again.');
-            return;
-        }
+    // Photo download and sharing
+    const downloadButton = document.getElementById('download');
+
+    if (downloadButton) {
+        downloadButton.addEventListener('click', () => {
 
         // Open the phone's native sharing menu
         if (
@@ -273,6 +293,7 @@ tabs.forEach(tab => tab.hidden = false);
             setTimeout(() => URL.revokeObjectURL(objectURL), 3000);
         }
     });
+}
 
 
 
@@ -309,3 +330,59 @@ tabs.forEach(tab => tab.hidden = false);
     load();
 
 })();
+
+
+
+const WORKER_URL =
+    "https://flipbooth-gallery-access.hello-flipbooth.workers.dev";
+
+function showGalleryAccess() {
+    document.getElementById("gallery-access-modal").style.display = "flex";
+}
+
+function closeGalleryAccess() {
+    document.getElementById("gallery-access-modal").style.display = "none";
+    document.getElementById("gallery-access-code").value = "";
+    document.getElementById("gallery-access-error").style.display = "none";
+}
+
+async function verifyGalleryAccess() {
+    const code = document.getElementById("gallery-access-code").value.trim();
+    const errorMessage = document.getElementById("gallery-access-error");
+
+    errorMessage.style.display = "none";
+
+    if (!code) {
+        errorMessage.textContent = "Please enter your access code.";
+        errorMessage.style.display = "block";
+        return;
+    }
+
+    try {
+        const response = await fetch(`${WORKER_URL}/verify`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ code })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            errorMessage.textContent =
+                result.message || "Unable to verify access code.";
+            errorMessage.style.display = "block";
+            return;
+        }
+
+        window.location.href =
+            "gallery.html?token=" + encodeURIComponent(result.token);
+
+    } catch (error) {
+        errorMessage.textContent =
+            "Unable to connect. Please try again.";
+        errorMessage.style.display = "block";
+    }
+}
+
