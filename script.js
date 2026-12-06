@@ -9,8 +9,8 @@
     const MANIFEST = `https://flipbooth-gallery-access.hello-flipbooth.workers.dev/gallery?token=${encodeURIComponent(new URLSearchParams(window.location.search).get('token') || '')}&v=${Date.now()}`;
 
     const fallback = {
-        eventName: "HUMM Group Christmas Party",
-        eventDate: '',
+        eventName: "Your online gallery is expired",
+        eventDate: 'Please contact our team for assistance.',
         originals: [],
         prints: []
     };
